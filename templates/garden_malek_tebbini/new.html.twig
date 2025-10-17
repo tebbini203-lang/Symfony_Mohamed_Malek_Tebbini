@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Jardin{% endblock %}
+
+{% block body %}
+<h1>Créer un nouveau jardin</h1>
+
+{{ form_start(form) }}
+    {{ form_row(form.name) }}
+    {{ form_row(form.location) }}
+    {{ form_row(form.status) }}
+    {{ form_row(form.visitDate) }}
+
+    <button type="submit">Enregistrer</button>
+{{ form_end(form) }}
+
+<a href="{{ path('app_garden_malek_tebbini') }}">⬅ Retour à la liste</a>
+{% endblock %}

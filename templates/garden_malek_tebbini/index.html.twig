@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des jardins{% endblock %}
+
+{% block body %}
+<h1>Liste des Jardins</h1>
+
+<a href="{{ path('GardenMalekTebbini_new') }}"> Ajouter un nouveau jardin</a>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Nom</th> 
+        <th>Localisation</th>
+        <th>Status</th> 
+        <th>Date de visite</th>
+        <th>Action</th>
+    </tr>
+
+    {% for j in GardenMalekTebbinis %}
+        <tr>
+            <td>{{ j.id }}</td>
+            <td>{{ j.name }}</td>
+            <td>{{ j.location }}</td>
+            <td>{{ j.status ? ' Oui' : ' Non' }}</td>
+            <td>{{ j.visitDate ? j.visitDate|date('Y-m-d') : '' }}</td>
+            <td>
+                <a href="{{ path('garden_show', {'id': j.id}) }}">details</a> |
+                <a href="{{ path('garden_edit', {'id': j.id}) }}">update</a> |
+                <a href="{{ path('garden_delete', {'id': j.id}) }}" onclick="return confirm('Supprimer ce jardin ?');">delete</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6">Aucun jardin trouvé.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

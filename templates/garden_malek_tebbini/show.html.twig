@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails du jardin{% endblock %}
+
+{% block body %}
+<h1>Détails du Jardin</h1>
+
+<ul>
+    <li><strong>ID :</strong> {{ garden.id }}</li>
+    <li><strong>Nom :</strong> {{ garden.name }}</li>
+    <li><strong>Localisation :</strong> {{ garden.location }}</li>
+    <li><strong>Status :</strong> {{ garden.status ? 'Oui' : 'Non' }}</li>
+    <li><strong>Date de visite :</strong> {{ garden.visitDate ? garden.visitDate|date('Y-m-d') : '' }}</li>
+</ul>
+
+<a href="{{ path('app_garden_malek_tebbini') }}">Retour à la liste</a>
+{% endblock %}
